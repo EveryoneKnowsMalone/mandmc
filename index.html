@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A luxury digital anniversary celebration — 24 years of love." />
+  <title>Happy 24th Wedding Anniversary</title>
+
+  <!-- Elegant serif + clean sans-serif from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ============================================================
+       FLOATING EFFECTS CANVAS (sparkles, hearts, particles)
+       ============================================================ -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- ============================================================
+       LANDING / WELCOME SCREEN
+       ============================================================ -->
+  <div id="welcome" class="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="welcome__bg" id="welcome-bg"></div>
+    <div class="welcome__veil"></div>
+    <div class="welcome__content">
+      <p class="welcome__eyebrow">Celebrating Forever</p>
+      <h1 id="welcome-title" class="welcome__title">Happy 24th Wedding Anniversary</h1>
+      <div class="welcome__divider" aria-hidden="true">
+        <span></span><i>♥</i><span></span>
+      </div>
+      <p class="welcome__names" id="welcome-names">Mr &amp; Mrs Chikezie</p>
+      <p class="welcome__date" id="welcome-date">August 15, 2001</p>
+      <button type="button" id="begin-btn" class="begin-btn" aria-label="Begin our journey">
+        <span class="begin-btn__ripple" aria-hidden="true"></span>
+        <span class="begin-btn__text">❤️ Begin Our Journey ❤️</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MUSIC CONTROLS (fixed; appear after journey begins)
+       ============================================================ -->
+  <div id="music-controls" class="music-controls" hidden>
+    <button type="button" id="mute-btn" class="music-controls__mute" aria-label="Mute music" title="Mute / Unmute">
+      <svg class="icon-unmuted" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path fill="currentColor" d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+      </svg>
+      <svg class="icon-muted" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" hidden>
+        <path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v4h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+      </svg>
+    </button>
+    <label class="music-controls__volume" for="volume-slider">
+      <span class="visually-hidden">Volume</span>
+      <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.4" aria-label="Music volume" />
+    </label>
+  </div>
+
+  <audio id="bg-music" loop preload="auto"></audio>
+
+  <!-- ============================================================
+       MAIN EXPERIENCE (revealed after welcome)
+       ============================================================ -->
+  <div id="site" class="site" aria-hidden="true">
+
+    <!-- Sticky elegant nav -->
+    <header class="site-header" id="site-header">
+      <nav class="nav" aria-label="Primary">
+        <a href="#hero" class="nav__brand" id="nav-brand">Mr &amp; Mrs Chikezie</a>
+        <ul class="nav__links">
+          <li><a href="#counter">Together</a></li>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#message">Letter</a></li>
+          <li><a href="#quotes">Quotes</a></li>
+          <li><a href="#closing">Forever</a></li>
+        </ul>
+        <button type="button" class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </nav>
+      <div class="nav-mobile" id="nav-menu" hidden>
+        <a href="#counter">Together</a>
+        <a href="#story">Our Story</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#message">Letter</a>
+        <a href="#quotes">Quotes</a>
+        <a href="#closing">Forever</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section id="hero" class="hero">
+        <div class="hero__bg" id="hero-bg"></div>
+        <div class="hero__overlay"></div>
+        <div class="hero__content reveal">
+          <p class="hero__eyebrow">Twenty-Four Years of Love</p>
+          <h1 class="hero__title">Happy 24th Wedding Anniversary</h1>
+          <p class="hero__names" id="hero-names">Mr &amp; Mrs Chikezie</p>
+          <p class="hero__subtitle" id="hero-subtitle">
+            A love written in quiet mornings, shared laughter, and every tomorrow still to come.
+          </p>
+        </div>
+        <a href="#counter" class="scroll-indicator" aria-label="Scroll to continue">
+          <span class="scroll-indicator__mouse"></span>
+          <span class="scroll-indicator__label">Scroll</span>
+        </a>
+      </section>
+
+      <!-- LIVE ANNIVERSARY COUNTER -->
+      <section id="counter" class="section counter-section">
+        <div class="section__inner">
+          <header class="section__header reveal">
+            <p class="section__eyebrow">Counting Every Moment</p>
+            <h2 class="section__title">How Long We’ve Been Married</h2>
+            <p class="section__lead">A living reminder of the time you’ve woven together.</p>
+          </header>
+          <div class="counter glass reveal" id="anniversary-counter" aria-live="polite">
+            <div class="counter__unit">
+              <span class="counter__value" data-unit="years">0</span>
+              <span class="counter__label">Years</span>
+            </div>
+            <div class="counter__unit">
+              <span class="counter__value" data-unit="months">0</span>
+              <span class="counter__label">Months</span>
+            </div>
+            <div class="counter__unit">
+              <span class="counter__value" data-unit="days">0</span>
+              <span class="counter__label">Days</span>
+            </div>
+            <div class="counter__unit">
+              <span class="counter__value" data-unit="hours">0</span>
+              <span class="counter__label">Hours</span>
+            </div>
+            <div class="counter__unit">
+              <span class="counter__value" data-unit="minutes">0</span>
+              <span class="counter__label">Minutes</span>
+            </div>
+            <div class="counter__unit">
+              <span class="counter__value" data-unit="seconds">0</span>
+              <span class="counter__label">Seconds</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOVE STORY -->
+      <section id="story" class="section story-section">
+        <div class="section__inner story">
+          <header class="section__header reveal">
+            <p class="section__eyebrow">Once Upon a Lifetime</p>
+            <h2 class="section__title">Your Love Story</h2>
+          </header>
+          <div class="story__body reveal">
+            <p class="story__ornament" aria-hidden="true">❧</p>
+            <p id="story-text-1">
+              Replace this with the beginning of your story — where you met, the first glance,
+              the quiet certainty that something extraordinary had begun.
+            </p>
+            <p id="story-text-2">
+              Replace this with the years that followed: vows spoken, homes built, seasons weathered,
+              and the thousand small kindnesses that became your language of love.
+            </p>
+            <p id="story-text-3">
+              Replace this with today — twenty-four years later — still choosing each other,
+              still writing the next chapter, hand in hand.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHOTO SLIDESHOW -->
+      <section id="gallery" class="section gallery-section">
+        <div class="section__inner">
+          <header class="section__header reveal">
+            <p class="section__eyebrow">Treasured Moments</p>
+            <h2 class="section__title">Our Gallery</h2>
+            <p class="section__lead">A curated collection of the days that made a lifetime.</p>
+          </header>
+
+          <div class="slideshow glass reveal" id="slideshow" tabindex="0" aria-roledescription="carousel" aria-label="Photo slideshow">
+            <div class="slideshow__viewport">
+              <div class="slideshow__track" id="slideshow-track">
+                <!-- Slides injected by script.js -->
+              </div>
+            </div>
+            <button type="button" class="slideshow__btn slideshow__btn--prev" id="slide-prev" aria-label="Previous photo">‹</button>
+            <button type="button" class="slideshow__btn slideshow__btn--next" id="slide-next" aria-label="Next photo">›</button>
+            <div class="slideshow__dots" id="slideshow-dots" role="tablist" aria-label="Slide pagination"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SPECIAL MESSAGE / LETTER -->
+      <section id="message" class="section message-section">
+        <div class="section__inner">
+          <header class="section__header reveal">
+            <p class="section__eyebrow">From the Heart</p>
+            <h2 class="section__title">A Letter to You</h2>
+          </header>
+          <article class="letter glass reveal">
+            <p class="letter__salutation" id="letter-salutation">Dear Mum and Dad,</p>
+            <div class="letter__body" id="letter-body">
+              <p>
+                Today, we celebrate more than just another anniversary we celebrate twenty-four incredible years of a love that has stood the test of time.
+              </p>
+              <p>
+                Twenty-four years is not merely time passed; it is a garden tended with patience,
+                laughter, forgiveness, and devotion. Thank you for being home.
+              </p>
+            </div>
+            <p class="letter__closing" id="letter-closing">Forever yours,</p>
+            <p class="letter__signature" id="letter-signature">— With all my love</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ROMANTIC QUOTES -->
+      <section id="quotes" class="section quotes-section">
+        <div class="section__inner">
+          <header class="section__header reveal">
+            <p class="section__eyebrow">Words of Devotion</p>
+            <h2 class="section__title">Beloved Quotes</h2>
+          </header>
+          <div class="quotes" id="quotes-grid">
+            <!-- Quote cards injected by script.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- MILESTONES TIMELINE -->
+      <section id="milestones" class="section milestones-section">
+        <div class="section__inner">
+          <header class="section__header reveal">
+            <p class="section__eyebrow">Chapters of Us</p>
+            <h2 class="section__title">Your Journey Together</h2>
+          </header>
+          <ol class="timeline" id="timeline">
+            <!-- Timeline items injected by script.js -->
+          </ol>
+        </div>
+      </section>
+
+      <!-- CLOSING / FOREVER -->
+      <section id="closing" class="section closing-section">
+        <div class="closing__bg" id="closing-bg"></div>
+        <div class="closing__overlay"></div>
+        <div class="closing__content reveal">
+          <p class="closing__eyebrow">And Still…</p>
+          <h2 class="closing__title" id="closing-title">Here’s to Forever</h2>
+          <p class="closing__text" id="closing-text">
+            May every anniversary remind you that the greatest adventure was choosing each other —
+            again and again, for twenty-four beautiful years.
+          </p>
+          <p class="closing__names" id="closing-names">Mr &amp; Mrs Chikezie</p>
+          <p class="closing__hearts" aria-hidden="true">♥ · ♥ · ♥</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p id="footer-text">Made with love for a love that lasts.</p>
+      <p><a href="https://wa.me/2348145524079">Malone🚀</a></p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
