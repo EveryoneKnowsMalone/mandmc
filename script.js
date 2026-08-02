@@ -12,10 +12,10 @@ const CONFIG = {
   navInitials: "Mr & Mrs Chikezie",
 
   /* Wedding date — used by the live counter (ISO format YYYY-MM-DD) */
-  weddingDate: "2002-08-15",
+  weddingDate: "2002-08-2",
 
   /* Display-friendly wedding date on the welcome screen */
-  weddingDateDisplay: "August 15, 2002",
+  weddingDateDisplay: "August 2, 2002",
 
   /* Hero / welcome copy */
   anniversaryYears: 24,
